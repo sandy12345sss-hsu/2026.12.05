@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台灣地震即時監測｜中央氣象署</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#243750;--text:#eaf2fb;--muted:#91a5bc;--cyan:#51d6df;--blue:#66a8ff;--yellow:#ffc766;--red:#ff6b75;--green:#55d6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#152944 0,#08111f 42%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+.wrap{max-width:1400px;margin:auto;padding:26px 22px 44px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:700}.title{font-size:clamp(25px,4vw,38px);font-weight:800;margin:6px 0}.sub{color:var(--muted);font-size:13px}.status{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#102238;padding:10px 14px;border-radius:30px;font-size:12px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 12px currentColor}.dot.live{background:var(--green)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:16px;margin-bottom:16px}.toolbar input,.toolbar select{background:#0a1728;border:1px solid #304762;color:var(--text);padding:11px 12px;border-radius:9px;font-size:13px;outline:none}.toolbar input{min-width:260px;flex:1}.toolbar select{min-width:145px}.btn{border:0;background:var(--cyan);color:#06202a;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer}.btn.secondary{background:#233b57;color:var(--text)}.btn:hover{filter:brightness(1.1)}.hint{font-size:11px;color:var(--muted);width:100%;line-height:1.6}.hint a{color:var(--cyan)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.metric,.panel{background:linear-gradient(145deg,#12233a,#0e1a2c);border:1px solid var(--line);border-radius:16px}.metric{padding:16px 18px}.metric .k{color:var(--muted);font-size:12px}.metric .v{font-size:28px;font-weight:800;margin-top:5px}.metric .v small{font-size:12px;color:var(--muted);font-weight:500}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);gap:16px}.panel{padding:18px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel h2{font-size:16px;margin:0}.tag{font-size:11px;color:var(--cyan);background:#143447;padding:5px 9px;border-radius:20px}.mapbox{background:linear-gradient(180deg,#0b1a2b,#0b1727);border:1px solid #20354e;border-radius:13px;overflow:hidden;position:relative}.mapbox svg{width:100%;height:auto;display:block;min-height:340px}.land{fill:#203b50;stroke:#5d8298;stroke-width:1.5}.island{fill:#203b50;stroke:#5d8298;stroke-width:1}.graticule{stroke:#233b53;stroke-width:1;stroke-dasharray:3 6}.map-label{fill:#7f9bb4;font-size:11px}.quake{cursor:pointer;stroke:#fff;stroke-width:1.5;opacity:.9}.quake:hover{stroke-width:3;opacity:1}.legend{display:flex;flex-wrap:wrap;gap:13px;color:var(--muted);font-size:11px;margin-top:11px}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.side{display:grid;gap:16px;align-content:start}.latest{display:grid;gap:10px}.event{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:11px;background:#0b192a;border:1px solid #20354e;border-radius:11px}.mag{font-weight:900;font-size:17px;color:var(--yellow)}.event strong{display:block;font-size:13px}.event small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.intensity{font-size:11px;border-radius:7px;padding:5px 7px;background:#243b52;color:#dceafa;white-space:nowrap}
+.bars{display:grid;gap:10px}.barrow{display:grid;grid-template-columns:66px 1fr 28px;gap:8px;align-items:center;font-size:11px;color:var(--muted)}.track{height:9px;border-radius:10px;background:#20344c;overflow:hidden}.fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#4cc7d8,#7b9cff)}
+.tablewrap{overflow:auto;margin-top:15px}.table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}.table th{text-align:left;color:var(--muted);font-weight:600;padding:10px;border-bottom:1px solid var(--line)}.table td{padding:11px 10px;border-bottom:1px solid #1d3047}.table tr:hover{background:#14263c}.empty{text-align:center;color:var(--muted);padding:30px}.foot{color:var(--muted);font-size:11px;line-height:1.7;margin-top:18px}.notice{padding:12px 14px;border-radius:10px;background:#33291b;border:1px solid #6b5430;color:#f2d8a9;font-size:12px;line-height:1.6;margin-bottom:15px}.notice.error{background:#351d27;border-color:#713643;color:#ffc5cb}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.wrap{padding:18px 12px}.top{display:block}.status{display:inline-flex;margin-top:12px}.toolbar input{min-width:100%}.metrics{gap:8px}.metric{padding:13px}.metric .v{font-size:23px}.panel{padding:13px}.mapbox svg{min-height:260px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div><div class="eyebrow">TAIWAN SEISMIC WATCH / CWA OPEN DATA</div><div class="title">台灣地震即時監測</div><div class="sub">整合顯著有感地震與小區域有感地震｜依中央氣象署正式發布資料更新</div></div><div class="status"><span class="dot" id="statusDot"></span><span id="statusText">尚未連線</span></div></header>
+<section class="toolbar">
+<input id="apiKey" type="password" placeholder="貼上中央氣象署 OpenData API 授權碼（CWA-...）" autocomplete="off">
+<select id="region"><option value="全部">全部地區</option><option>臺北市</option><option>新北市</option><option>基隆市</option><option>桃園市</option><option>新竹市</option><option>新竹縣</option><option>苗栗縣</option><option>臺中市</option><option>彰化縣</option><option>南投縣</option><option>雲林縣</option><option>嘉義市</option><option>嘉義縣</option><option>臺南市</option><option>高雄市</option><option>屏東縣</option><option>宜蘭縣</option><option>花蓮縣</option><option>臺東縣</option><option>澎湖縣</option><option>金門縣</option><option>連江縣</option><option>臺灣附近海域</option></select>
+<select id="period"><option value="24">近 24 小時</option><option value="72">近 3 天</option><option value="168" selected>近 7 天</option><option value="720">近 30 天</option><option value="all">全部載入資料</option></select>
+<button class="btn" id="connect">連線並載入</button><button class="btn secondary" id="refresh">立即更新</button>
+<div class="hint">授權碼可於 <a href="https://opendata.cwa.gov.tw/" target="_blank" rel="noopener">中央氣象署氣象資料開放平台</a> 免費申請。授權碼只在本頁記憶體中使用，不會寫入檔案或瀏覽器儲存空間。連線後每 60 秒自動更新。</div>
+</section>
+<div id="notice" class="notice">請輸入中央氣象署 API 授權碼後，按「連線並載入」。此頁顯示的是氣象署已發布的地震報告，不是地震儀原始波形或秒級預警。</div>
+<section class="metrics">
+<div class="metric"><div class="k">篩選後地震筆數</div><div class="v" id="count">— <small>筆</small></div></div>
+<div class="metric"><div class="k">最大規模</div><div class="v" id="maxMag">—</div></div>
+<div class="metric"><div class="k">最大震度</div><div class="v" id="maxIntensity">—</div></div>
+<div class="metric"><div class="k">最新報告時間</div><div class="v" id="latestTime" style="font-size:17px">—</div></div>
+</section>
+<section class="grid">
+<div class="panel"><div class="panel-head"><h2>地震分布圖</h2><span class="tag">震央位置示意</span></div>
+<div class="mapbox"><svg id="map" viewBox="0 0 700 520" role="img" aria-label="台灣地震震央分布圖">
+<defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#29425c"/></pattern></defs><rect width="700" height="520" fill="url(#dots)"/>
+<g class="graticule"><path d="M90 80H630 M90 180H630 M90 280H630 M90 380H630 M90 480H630 M150 40V490 M250 40V490 M350 40V490 M450 40V490 M550 40V490"/></g>
+<path class="land" d="M430 43 L447 57 458 78 455 96 470 116 464 136 480 154 473 174 486 191 480 210 493 228 482 249 489 266 476 283 479 300 463 319 461 341 447 360 438 382 424 397 414 419 398 431 388 453 372 463 360 448 366 426 354 409 362 389 351 371 362 350 356 330 367 312 360 292 374 274 367 253 380 236 376 215 389 195 388 174 402 155 397 133 413 113 408 91 421 70Z"/>
+<path class="island" d="M320 340l10 3 6 9-5 10-10-3-5-9z M280 400l13 2 8 8-8 7-14-4z M515 330l10 2 3 8-9 5-7-7z M550 440l8 2 3 7-8 3-5-6z"/>
+<text x="500" y="120" class="map-label">太平洋</text><text x="180" y="220" class="map-label">臺灣海峽</text><text x="420" y="490" class="map-label">南方海域</text>
+<g id="quakeLayer"></g></svg></div>
+<div class="legend"><span><i style="background:#55d6a2"></i>M 0–2.9</span><span><i style="background:#51d6df"></i>M 3.0–3.9</span><span><i style="background:#ffc766"></i>M 4.0–4.9</span><span><i style="background:#ff6b75"></i>M 5.0+</span><span>圓點大小代表規模</span></div>
+</div>
+<div class="side">
+<div class="panel"><div class="panel-head"><h2>最新地震事件</h2><span class="tag" id="eventCount">0 筆</span></div><div class="latest" id="latestList"><div class="empty">等待資料載入</div></div></div>
+<div class="panel"><div class="panel-head"><h2>各地區事件數</h2><span class="tag">依震央地點</span></div><div class="bars" id="regionBars"><div class="empty">等待資料載入</div></div></div>
+</div></section>
+<section class="panel" style="margin-top:16px"><div class="panel-head"><h2>地震報告明細</h2><span class="tag">可依上方地區與時間篩選</span></div><div class="tablewrap"><table class="table"><thead><tr><th>發震時間</th><th>地點</th><th>規模</th><th>深度</th><th>最大震度</th><th>資料類型</th></tr></thead><tbody id="tbody"><tr><td colspan="6" class="empty">尚無資料</td></tr></tbody></table></div></section>
+<footer class="foot">資料來源：中央氣象署氣象資料開放平台（E-A0015-001 顯著有感地震、E-A0016-001 小區域有感地震）。資料更新頻率依官方發布情形而定；API 報告可能較地震發生時間延遲數分鐘。地圖為座標示意，非官方等震度圖，請以中央氣象署正式地震報告及防災資訊為準。<br><a href="https://scweb.cwa.gov.tw/zh-tw/earthquake/" target="_blank" rel="noopener" style="color:var(--cyan)">中央氣象署地震測報中心</a>　·　<a href="https://opendata.cwa.gov.tw/dataset/earthquake" target="_blank" rel="noopener" style="color:var(--cyan)">地震資料集</a></footer>
+</main>
+<script>
+const API='https://opendata.cwa.gov.tw/api/v1/rest/datastore/';
+let key='', allEvents=[], timer=null, lastUpdated=null;
+const $=id=>document.getElementById(id);
+const counties=['臺北市','新北市','基隆市','桃園市','新竹市','新竹縣','苗栗縣','臺中市','彰化縣','南投縣','雲林縣','嘉義市','嘉義縣','臺南市','高雄市','屏東縣','宜蘭縣','花蓮縣','臺東縣','澎湖縣','金門縣','連江縣'];
+function val(x){return x==null?'':String(x)}
+function deepFind(obj,keys){if(!obj||typeof obj!=='object')return '';for(const k of keys){if(obj[k]!=null&&typeof obj[k]!=='object')return obj[k]}for(const v of Object.values(obj)){if(v&&typeof v==='object'){const x=deepFind(v,keys);if(x!==''&&x!=null)return x}}return ''}
+function parseRecord(r,type){
+ const info=r.EarthquakeInfo||r.EarthquakeInfo||r;
+ const epic=info.Epicenter||info.EpicenterInfo||{};
+ const magObj=info.EarthquakeMagnitude||info.Magnitude||{};
+ const time=info.OriginTime||r.OriginTime||deepFind(r,['OriginTime','originTime']);
+ const lat=Number(epic.EpicenterLatitude??epic.Latitude??info.EpicenterLatitude??deepFind(r,['EpicenterLatitude']));
+ const lon=Number(epic.EpicenterLongitude??epic.Longitude??info.EpicenterLongitude??deepFind(r,['EpicenterLongitude']));
+ const loc=epic.EpicenterLocation||epic.Location||info.EpicenterLocation||r.Location||deepFind(r,['EpicenterLocation','Location']);
+ const mag=Number(magObj.MagnitudeValue??info.MagnitudeValue??r.MagnitudeValue??deepFind(r,['MagnitudeValue']));
+ const depth=Number(info.FocalDepth??r.FocalDepth??deepFind(r,['FocalDepth']));
+ const content=r.ReportContent||info.ReportContent||'';
+ const intText=deepFind(r,['MaximumIntensity','MaxIntensity','SeismicIntensity'])||(/最大震度[^，。；]*/.exec(content)||[])[0]||'';
+ let county=deepFind(r,['CountyName','AreaName'])||'';
+ const locationText=String(loc||content||'');
+ if(!county){county=counties.find(c=>locationText.includes(c))||''}
+ if(!county&&/海域|海岸|近海/.test(locationText))county='臺灣附近海域';
+ return {time,lat,lon,location:locationText||'地點資料未提供',mag:Number.isFinite(mag)?mag:null,depth:Number.isFinite(depth)?depth:null,intensity:String(intText).replace('最大震度','').trim()||'—',county,type,id:r.EarthquakeNo||r.ReportNo||''};
+}
+function getRecords(json,type){
+ const arr=json?.records?.Earthquake||json?.records?.earthquake||json?.records?.Record||[];
+ return (Array.isArray(arr)?arr:[]).map(r=>parseRecord(r,type)).filter(e=>e.time);
+}
+async function fetchDataset(id,type){
+ const url=API+id+'?'+new URLSearchParams({Authorization:key,format:'JSON'});
+ const res=await fetch(url,{headers:{Accept:'application/json'}});
+ if(!res.ok)throw new Error(id+' 回應 HTTP '+res.status);
+ const data=await res.json();
+ if(data.success==='false'||data.status==='ERROR')throw new Error(data.msg||data.message||id+' 讀取失敗');
+ return getRecords(data,type);
+}
+async function load(){
+ if(!key){showError('請先輸入 API 授權碼。');return}
+ $('statusText').textContent='連線中…';$('statusDot').classList.remove('live');
+ try{
+  const results=await Promise.allSettled([fetchDataset('E-A0015-001','顯著有感'),fetchDataset('E-A0016-001','小區域有感')]);
+  const good=results.filter(x=>x.status==='fulfilled');
+  if(!good.length)throw new Error(results.map(x=>x.reason?.message).join('；')||'無法取得資料');
+  allEvents=good.flatMap(x=>x.value);
+  const unique=new Map();allEvents.forEach(e=>unique.set([e.time,e.location,e.mag].join('|'),e));allEvents=[...unique.values()].sort((a,b)=>new Date(b.time)-new Date(a.time));
+  lastUpdated=new Date();$('statusText').textContent='資料已連線';$('statusDot').classList.add('live');
+  $('notice').className='notice';$('notice').textContent=`成功讀取 ${allEvents.length} 筆地震報告。頁面每 60 秒自動向中央氣象署查詢一次；官方資料未更新時，畫面內容不會改變。`;
+  render();
+ }catch(err){showError('資料讀取失敗：'+err.message+'。請確認授權碼有效、網路連線正常；若瀏覽器阻擋跨來源請求，需改由本機代理伺服器介接官方 API。')}
+}
+function showError(msg){$('notice').className='notice error';$('notice').textContent=msg;$('statusText').textContent='連線異常';$('statusDot').classList.remove('live')}
+function filtered(){
+ const region=$('region').value, period=$('period').value, now=Date.now();
+ return allEvents.filter(e=>{
+  const t=new Date(e.time).getTime();
+  const inTime=period==='all'||(!isNaN(t)&&now-t<=Number(period)*3600000);
+  const inRegion=region==='全部'||e.county===region||e.location.includes(region)||(region==='臺灣附近海域'&&/海域|海岸|近海/.test(e.location));
+  return inTime&&inRegion;
+ });
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function intensityNum(s){const m=String(s).match(/[0-9]+/);return m?Number(m[0]):0}
+function render(){
+ const data=filtered(), mags=data.map(e=>e.mag).filter(Number.isFinite), maxMag=mags.length?Math.max(...mags):null, maxInt=data.reduce((m,e)=>Math.max(m,intensityNum(e.intensity)),0);
+ $('count').innerHTML=data.length+' <small>筆</small>';$('maxMag').textContent=maxMag==null?'—':'M '+maxMag.toFixed(1);$('maxIntensity').textContent=maxInt?maxInt+' 級':'—';
+ $('latestTime').textContent=data[0]?new Date(data[0].time).toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+ $('eventCount').textContent=data.length+' 筆';
+ $('latestList').innerHTML=data.slice(0,5).map(e=>`<div class="event"><div class="mag">${e.mag==null?'—':'M '+e.mag.toFixed(1)}</div><div><strong>${esc(e.location)}</strong><small>${esc(new Date(e.time).toLocaleString('zh-TW'))} · 深度 ${e.depth==null?'—':e.depth+' km'}</small></div><span class="intensity">${esc(e.intensity)}</span></div>`).join('')||'<div class="empty">目前篩選條件沒有地震報告</div>';
+ $('tbody').innerHTML=data.slice(0,100).map(e=>`<tr><td>${esc(new Date(e.time).toLocaleString('zh-TW'))}</td><td>${esc(e.location)}</td><td>${e.mag==null?'—':'M '+e.mag.toFixed(1)}</td><td>${e.depth==null?'—':e.depth+' km'}</td><td>${esc(e.intensity)}</td><td>${esc(e.type)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">目前篩選條件沒有地震報告</td></tr>';
+ const counts={};data.forEach(e=>{const c=e.county||'其他/未分類';counts[c]=(counts[c]||0)+1});
+ const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,7), max=sorted[0]?.[1]||1;
+ $('regionBars').innerHTML=sorted.map(([c,n])=>`<div class="barrow"><span>${esc(c)}</span><div class="track"><div class="fill" style="width:${n/max*100}%"></div></div><b>${n}</b></div>`).join('')||'<div class="empty">無統計資料</div>';
+ drawMap(data);
+}
+function drawMap(data){
+ const layer=$('quakeLayer');layer.innerHTML='';
+ // Geographic extent for the Taiwan region: lon 119.2–122.4, lat 21.7–25.6
+ const x=lon=>100+(lon-119.2)/3.2*520, y=lat=>470-(lat-21.7)/3.9*410;
+ data.forEach((e,i)=>{
+  if(!Number.isFinite(e.lon)||!Number.isFinite(e.lat)||e.lon<118.5||e.lon>123||e.lat<20.5||e.lat>26.5)return;
+  const cx=x(e.lon),cy=y(e.lat),m=e.mag||1,r=Math.max(5,Math.min(15,4+m*1.7)),color=m>=5?'#ff6b75':m>=4?'#ffc766':m>=3?'#51d6df':'#55d6a2';
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',r);c.setAttribute('fill',color);c.setAttribute('class','quake');c.setAttribute('fill-opacity','.82');
+  const title=document.createElementNS('http://www.w3.org/2000/svg','title');title.textContent=`${e.location}｜M ${m}｜${e.time}`;c.appendChild(title);layer.appendChild(c);
+ });
+}
+$('connect').addEventListener('click',()=>{key=$('apiKey').value.trim();if(!key){showError('請輸入 API 授權碼。');return}load();if(timer)clearInterval(timer);timer=setInterval(load,60000)});
+$('refresh').addEventListener('click',load);$('region').addEventListener('change',render);$('period').addEventListener('change',render);
+</script></body></html>
